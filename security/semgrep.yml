@@ -1,0 +1,22 @@
+rules:
+  - id: portfolio-dynamic-eval
+    languages: [javascript, typescript]
+    message: Dynamic evaluation requires security review.
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: Function(...)
+  - id: portfolio-insecure-tls
+    languages: [javascript, typescript]
+    message: TLS certificate validation must not be disabled.
+    severity: ERROR
+    pattern: |
+      { ..., rejectUnauthorized: false, ... }
+  - id: portfolio-shell-execution
+    languages: [javascript, typescript]
+    message: Review shell execution and untrusted input boundaries.
+    severity: WARNING
+    pattern-either:
+      - pattern: require("child_process").exec(...)
+      - pattern: require("node:child_process").exec(...)
